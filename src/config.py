@@ -1,0 +1,50 @@
+import os
+import torch
+
+CONFIG = {
+    "data_raw_dir": "data/raw",
+    "corpus_path": "data/corpus/train_corpus.txt",
+    "data_processed_dir": "data/processed",
+    "tokenizer_dir": "tokenizer",
+    "tokenizer_model": "tokenizer/spm_bilingual.model",
+    "intent_label_path": "tokenizer/intent_labels.json",
+    "slot_label_path": "tokenizer/slot_labels.json",
+    "checkpoint_dir": "models/checkpoints",
+    "output_model_dir": "outputs/best_model",
+    "metrics_dir": "outputs/metrics",
+    "vocab_size": 16000,
+    "d_model": 256,
+    "num_heads": 8,
+    "num_layers": 6,
+    "d_ff": 1024,
+    "max_seq_len": 64,
+    "num_lang": 2,
+    "num_intent_classes": 60,
+    "num_slot_classes": 111,
+    "dropout": 0.20,
+    "attn_dropout": 0.10,
+    "slot_dropout": 0.10,
+    "label_smoothing": 0.15,
+    "drop_path_rate": 0.10,
+    "seed": 42,
+    "num_epochs": 50,
+    "train_batch_size": 32,
+    "eval_batch_size": 64,
+    "learning_rate": 3e-4,
+    "weight_decay": 0.1,
+    "warmup_steps": 500,
+    "grad_clip": 1.0,
+    "fp16": True,
+    "early_stopping_patience": 6,
+    "overfit_threshold": 0.15,
+    "num_workers": 4,
+    "intent_loss_weight": 0.5,
+    "slot_loss_weight": 0.5,
+    "token_dropout_prob": 0.1,
+    "token_shuffle_prob": 0.05,
+    "device": "cuda" if torch.cuda.is_available() else "cpu",
+}
+
+for path_key in ["data_raw_dir", "data_processed_dir", "tokenizer_dir", "checkpoint_dir", "output_model_dir", "metrics_dir"]:
+    os.makedirs(CONFIG[path_key], exist_ok=True)
+os.makedirs(os.path.dirname(CONFIG["corpus_path"]), exist_ok=True)

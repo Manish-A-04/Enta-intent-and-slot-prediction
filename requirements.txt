@@ -1,0 +1,11 @@
+torch
+sentencepiece
+datasets
+scikit-learn
+seqeval
+seaborn
+matplotlib
+numpy
+tqdm
+streamlit
+pytorch-crf
